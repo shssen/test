@@ -1,0 +1,16 @@
+digraph SimpleWorkflow {
+    graph [
+        goal="自动编写一个简单的 Python 脚本"
+        model_stylesheet="
+        * { model: qwen3.8-flash; } 
+        "
+    ]
+
+    // 1. 定义节点（极简版：只有开始、执行、结束）
+    start    [shape=Mdiamond, label="Start"]
+    exit     [shape=Msquare,  label="Exit"]
+    coding   [label="Auto Coding", prompt="在当前目录下创建一个名为 hello.py 的文件，并写入打印 'Hello, Fabro!' 的代码。"]
+
+    // 2. 定义流转（一条直线走到底）
+    start -> coding -> exit
+}
